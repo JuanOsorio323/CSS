@@ -3,6 +3,7 @@
 @import url('components/tarjeta.css');
 @import url('components/sidebar.css');
 @import url('components/template/footer.css');
+
 :root{
 /* 1. Variables de Color (Paleta Corporativa) */
   --color-primario: rgb(50, 205, 104);

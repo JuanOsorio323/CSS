@@ -1,14 +1,19 @@
+main {
+  grid-area: contendido;
+  min-width: 0;
+  width: 100%;
+}
+
 main section {
-   display: flex;
-   flex-wrap: wrap;
+   display: grid;
+   grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
    gap: var(--espaciado-grande);
+   width: 100%;
 }
 
 .card {
   display: flex;
   flex-direction: column;
-  flex: 1 1 260px;
-  height: 100%;
   background-color: var(--color-blanco);
   padding: var(--espaciado-medio);
   margin-bottom: var(--espaciado-medio);
@@ -19,6 +24,7 @@ main section {
 
 /* Modificador BEM para la tarjeta destacada */
 .card--destacado {
+  grid-column: span 2; /* Ocupa dos columnas en pantallas grandes */
   border-color: var(--color-destacado);
 }
 
