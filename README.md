@@ -1,13 +1,10 @@
-## Hallazgos: Arquitectura Total con Flexbox
+## Hallazgos: Grid CSS Avanzado
 
-### 1. Control del pie de página con `min-height: 100vh` y `flex-direction: column`
-Aplicar `min-height: 100vh` junto con `display: flex` y `flex-direction: column` en `.app-layout` fue clave para que la estructura ocupe como mínimo todo el alto visible de la ventana y se organice en un eje vertical (`header`, `.main-wrapper` con `flex: 1` y `footer`). Gracias a ello, si el catálogo tiene pocos productos o la pantalla es alta, `.main-wrapper` absorbe el espacio sobrante y el `<footer>` se mantiene ubicado al final de la página sin quedar flotando a mitad de pantalla, permitiendo a la vez que la página crezca con normalidad si el contenido supera el `100vh`.
+### 1. ¿Por qué usar `grid-template-areas` hace que el código sea más legible para un humano?
+Porque dibuja el mapa visual de la interfaz directamente en el CSS. En lugar de tener que mentalizar números de líneas o índices de columnas y filas, al leer `"header header"`, `"sidebar contenido"` y `"footer footer"` ves de inmediato dónde va cada bloque y cómo se reparte el espacio. Además, cuando hay algún error de distribución (como nos pasó al detectar que la fila central no coincidía con nuestras áreas), salta a la vista mucho más rápido qué pieza está mal ubicada.
 
-### 2. Reemplazo de márgenes laterales por `gap` en los menús de navegación
-En lugar de depender de márgenes horizontales en cada enlace (como `margin-right` o `margin-left`, que suelen generar espacios sobrantes en el primer o último ítem o exigir reglas extra para quitarlos), usar `gap: var(--espaciado-medio)` directamente sobre el contenedor flexible de navegación (`header nav ul` / `.nav__list` y `footer ul`) define una separación uniforme únicamente entre elementos adyacentes. Esto hace el código más limpio, evita desajustes al envolver líneas y centraliza el espaciado desde una *custom property*.
+### 2. ¿Qué magia matemática ocurre cuando combinas `auto-fit` con `minmax()` en una galería?
+Al escribir `grid-template-columns: repeat(auto-fit, minmax(280px, 1fr))`, el navegador calcula dinámicamente cuántas columnas de al menos `280px` caben en el ancho disponible sin que se desborden ni se aplasten demasiado. Si sobra espacio en la fila, `1fr` lo reparte en partes iguales entre las tarjetas existentes para que llenen el ancho limpio; y si la pantalla se reduce, el navegador va reduciendo el número de columnas y bajando las tarjetas solas sin obligarnos a escribir *media queries* para cada tamaño.
 
-### 3. Tarjetas resistentes a distintas longitudes de texto mediante BEM, Custom Properties y Flexbox
-Combinar **BEM**, **Custom Properties** y **Flexbox** permitió construir tarjetas (`.card`) estables sin importar si una descripción es corta o extensa:
-* **Flexbox** organiza cada tarjeta en columna (`display: flex; flex-direction: column; height: 100%;`), mientras `.card__description` crece con `flex-grow: 1` para actuar como resorte y empujar el precio y `.card__button` hacia la parte inferior, logrando que las acciones queden alineadas entre tarjetas vecinas.
-* **BEM** separa con claridad el bloque (`.card`), sus elementos (`.card__title`, `.card__description`, `.card__price`, `.card__button`) y variantes como `.card--destacado` (con su etiqueta mediante `::after`), evitando colisiones de estilos.
-* **Custom Properties** (`--espaciado-*`, `--color-*`, `--fuente-principal`) mantienen coherentes los espaciados, bordes y colores en toda la tarjeta y en el resto del sistema.
+### 3. ¿Cuál es la regla de oro moderna para decidir cuándo usar Grid y cuándo usar Flexbox?
+La regla práctica es pensar en **dos dimensiones frente a una dimensión**: usa **CSS Grid** cuando necesites controlar filas y columnas al mismo tiempo, definir la estructura general de la página o hacer que un elemento abarque varias pistas (como `.card--destacado` con `grid-column: span 2`), y usa **Flexbox** cuando quieras alinear o distribuir elementos en un solo eje (una fila o una columna), como dentro de un menú de navegación, una barra lateral o el contenido interno de cada tarjeta.
